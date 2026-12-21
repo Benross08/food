@@ -1,8 +1,61 @@
-# Food — Recettes & Liste de courses pilotables par IA
+<p align="center">
+  <img src=".github/assets/banner.svg" width="100%" alt="Food : une liste de courses où les articles se cochent en direct et où un assistant IA ajoute du lait">
+</p>
 
-Application web PWA (`https://food.benross.ch`) de gestion de recettes et de liste de courses en temps réel, fonctionnant hors ligne et pilotable par n'importe quelle IA via un **serveur MCP (Streamable HTTP)** et une **API REST OpenAPI 3.1** protégés par des clés personnelles.
+<p align="center">
+  <a href="https://food.benross.ch"><img alt="Ouvrir Food" src="https://img.shields.io/badge/ouvrir-food.benross.ch-C0694A?style=flat-square"></a>
+  <img alt="Node.js 22" src="https://img.shields.io/badge/Node.js-22-6B8A5A?style=flat-square&logo=nodedotjs&logoColor=white">
+  <img alt="MCP" src="https://img.shields.io/badge/MCP-16_outils-3B2F28?style=flat-square">
+  <img alt="OpenAPI 3.1" src="https://img.shields.io/badge/OpenAPI-3.1-A9553A?style=flat-square&logo=openapiinitiative&logoColor=white">
+  <img alt="PWA" src="https://img.shields.io/badge/PWA-hors_ligne-8A7867?style=flat-square">
+</p>
+
+**Food** réunit les recettes et la liste de courses dans une app web installable, qui marche hors ligne et se met à jour en direct sur tous les appareils. N'importe quel assistant IA peut la piloter : Claude, ChatGPT, Mistral, Cursor ou un raccourci iPhone. Il suffit d'une clé personnelle, puis on lui demande « ajoute les ingrédients des lasagnes à ma liste ».
+
+## Ce que fait Food
+
+| | |
+|---|---|
+| **Liste de courses** | Plusieurs listes, articles rangés par rayon, quantités fusionnées et converties (g ↔ kg, ml ↔ l, pièces). |
+| **Recettes** | Recettes avec ingrédients et portions, recherche, et ajout d'une recette entière à la liste en un geste. |
+| **Magasins** | Un magasin par article, pour préparer les courses de chaque enseigne. |
+| **Temps réel** | Ce qui est coché sur un téléphone apparaît aussitôt sur les autres. |
+| **Hors ligne** | Les modifications faites sans réseau sont gardées puis envoyées au retour de la connexion. |
+| **Pilotage par IA** | Serveur MCP (16 outils) et API REST décrite en OpenAPI 3.1. Chaque ajout porte le nom de l'assistant qui l'a fait. |
+| **Clés personnelles** | Une clé par assistant, révocable à tout moment, limitée aux données de son propriétaire. |
+
+## Connecter un assistant en deux minutes
+
+1. Dans Food, ouvrir **Réglages & IA** et générer une clé (elle ne s'affiche qu'une fois).
+2. Ajouter le connecteur dans l'assistant :
+
+| Assistant | Où | Adresse |
+|---|---|---|
+| Claude | Paramètres → Connecteurs → connecteur personnalisé | `https://food.benross.ch/mcp/<clé>` |
+| ChatGPT | Connecteur MCP (mode développeur) | `https://food.benross.ch/mcp/<clé>` |
+| Mistral Le Chat | Connecteurs → connecteur MCP | `https://food.benross.ch/mcp/<clé>` |
+| Cursor, Gemini CLI | `mcpServers` avec en-tête `Authorization: Bearer <clé>` | `https://food.benross.ch/mcp` |
+| GPT personnalisé, Raccourcis | Actions / requête HTTP | `https://food.benross.ch/api/v1/openapi.json` |
+
+Les outils MCP : `get_shopping_list`, `add_shopping_items`, `check_items`, `remove_items`, `clear_checked`, `list_shopping_lists`, `create_shopping_list`, `update_shopping_list`, `delete_shopping_list`, `add_recipe`, `search_recipes`, `update_recipe`, `delete_recipe`, `add_recipe_to_list`, `list_stores`, `set_items_store`.
+
+## Lancer en local
+
+```bash
+git clone https://github.com/Benross08/food.git
+cd food
+npm install
+cp .env.example .env     # puis remplir les valeurs
+npm run seed             # ingrédients, rayons et quelques recettes
+npm start                # http://localhost:3010
+```
+
+Food utilise les comptes de [Grade](https://github.com/Benross08/grade) pour la connexion (voir plus bas).
 
 ---
+
+<details>
+<summary><strong>Documentation technique</strong> : stack, architecture, authentification, déploiement, sauvegardes</summary>
 
 ## Stack technique
 
@@ -153,3 +206,5 @@ Un cron quotidien exécute `/home/ubuntu/food/backup.sh` à 03h45 :
 - Utilise `better-sqlite3` `.backup()` pour une copie cohérente à chaud (compatible WAL).
 - Compresse en `.db.gz` (`chmod 600`) dans `/home/ubuntu/backups/food/`.
 - Conserve automatiquement les **14 derniers jours**.
+
+</details>

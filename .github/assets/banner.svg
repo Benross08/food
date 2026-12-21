@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="t d">
+  <title id="t">Food</title>
+  <desc id="d">Recettes et liste de courses pilotables par IA : un assistant ajoute du lait à la liste pendant que les articles sont cochés en direct.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+    /* Cycle de 10 s : deux articles se cochent, l'assistant demande du lait,
+       le lait arrive dans la liste avec son badge, puis tout repart. */
+    .box   { animation: box 10s ease infinite both; }
+    .tick  { stroke-dasharray: 20; animation: tick 10s ease infinite both; }
+    .strike{ transform-box: fill-box; transform-origin: left center; animation: strike 10s ease infinite both; }
+    .label { animation: label 10s ease infinite both; }
+    .i2 { animation-delay: 1.2s; }
+    .bubble { animation: bubble 10s cubic-bezier(.2,.7,.2,1) infinite both; }
+    .new    { animation: newitem 10s cubic-bezier(.2,.7,.2,1) infinite both; }
+    @keyframes box    { 0%, 10% { fill-opacity: 0; } 14%, 88% { fill-opacity: 1; } 94%, 100% { fill-opacity: 0; } }
+    @keyframes tick   { 0%, 11% { stroke-dashoffset: 20; } 16%, 88% { stroke-dashoffset: 0; } 94%, 100% { stroke-dashoffset: 20; } }
+    @keyframes strike { 0%, 12% { transform: scaleX(0); } 18%, 88% { transform: scaleX(1); } 94%, 100% { transform: scaleX(0); } }
+    @keyframes label  { 0%, 12% { opacity: 1; } 18%, 88% { opacity: .45; } 94%, 100% { opacity: 1; } }
+    @keyframes bubble { 0%, 34% { opacity: 0; transform: translateY(10px); } 40%, 82% { opacity: 1; transform: translateY(0); } 88%, 100% { opacity: 0; transform: translateY(10px); } }
+    @keyframes newitem{ 0%, 48% { opacity: 0; transform: translateX(-14px); } 55%, 88% { opacity: 1; transform: translateX(0); } 94%, 100% { opacity: 0; transform: translateX(-14px); } }
+    @media (prefers-reduced-motion: reduce) { .box, .tick, .strike, .label, .bubble, .new { animation: none; } }
+  </style>
+
+  <rect width="1200" height="420" rx="24" fill="#EFE6DA"/>
+
+  <!-- Gauche : icône, nom, accroche -->
+  <g transform="translate(64 92)">
+    <rect width="64" height="64" rx="15" fill="#E8694A"/>
+    <g transform="translate(32 32) scale(1.75) translate(-12 -12)" fill="none" stroke="#1A0D09" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+    </g>
+  </g>
+  <text x="62" y="236" fill="#3B2F28" font-size="88" font-weight="800" letter-spacing="-3">Food</text>
+  <text x="66" y="282" fill="#5A4A3F" font-size="24">Recettes et liste de courses,</text>
+  <text x="66" y="314" fill="#5A4A3F" font-size="24">pilotables par n'importe quelle IA</text>
+  <text x="66" y="354" fill="#8A7867" font-size="17">Hors ligne · temps réel · serveur MCP · API OpenAPI</text>
+
+  <!-- Droite : la liste de courses -->
+  <g transform="translate(640 72)">
+    <rect width="496" height="256" rx="16" fill="#F9F3EB" stroke="#3B2F28" stroke-opacity=".08"/>
+    <text x="24" y="40" fill="#3B2F28" font-size="18" font-weight="700">Liste de courses</text>
+    <text x="472" y="40" fill="#8A7867" font-size="14" text-anchor="end">Migros · samedi</text>
+    <path d="M24 58H472" stroke="#3B2F28" stroke-opacity=".08"/>
+
+    <!-- 1. Tomates : se coche -->
+    <g transform="translate(24 76)">
+      <rect x="0" y="0" width="22" height="22" rx="6" fill="#FFFFFF" stroke="#C0694A" stroke-opacity=".5"/>
+      <rect x="0" y="0" width="22" height="22" rx="6" fill="#C0694A" class="box"/>
+      <path d="M6 11.5l3.5 3.5L16 8" fill="none" stroke="#F9F3EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="tick"/>
+      <g class="label"><text x="38" y="17" fill="#3B2F28" font-size="16">Tomates</text><text x="448" y="17" fill="#8A7867" font-size="15" text-anchor="end" class="num">500 g</text></g>
+      <rect x="36" y="11" width="66" height="1.8" fill="#3B2F28" fill-opacity=".55" class="strike"/>
+    </g>
+    <!-- 2. Pâtes : se coche ensuite -->
+    <g transform="translate(24 120)">
+      <rect x="0" y="0" width="22" height="22" rx="6" fill="#FFFFFF" stroke="#C0694A" stroke-opacity=".5"/>
+      <rect x="0" y="0" width="22" height="22" rx="6" fill="#C0694A" class="box i2"/>
+      <path d="M6 11.5l3.5 3.5L16 8" fill="none" stroke="#F9F3EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="tick i2"/>
+      <g class="label i2"><text x="38" y="17" fill="#3B2F28" font-size="16">Pâtes</text><text x="448" y="17" fill="#8A7867" font-size="15" text-anchor="end" class="num">1 kg</text></g>
+      <rect x="36" y="11" width="44" height="1.8" fill="#3B2F28" fill-opacity=".55" class="strike i2"/>
+    </g>
+    <!-- 3. Parmesan -->
+    <g transform="translate(24 164)">
+      <rect x="0" y="0" width="22" height="22" rx="6" fill="#FFFFFF" stroke="#C0694A" stroke-opacity=".5"/>
+      <text x="38" y="17" fill="#3B2F28" font-size="16">Parmesan</text>
+      <text x="448" y="17" fill="#8A7867" font-size="15" text-anchor="end" class="num">200 g</text>
+    </g>
+    <!-- 4. Lait : ajouté par l'assistant -->
+    <g class="new">
+      <g transform="translate(24 208)">
+        <rect x="0" y="0" width="22" height="22" rx="6" fill="#FFFFFF" stroke="#C0694A" stroke-opacity=".5"/>
+        <text x="38" y="17" fill="#3B2F28" font-size="16">Lait</text>
+        <rect x="82" y="1" width="128" height="20" rx="10" fill="#C0694A" fill-opacity=".14"/>
+        <text x="146" y="15.5" fill="#A9553A" font-size="12" font-weight="600" text-anchor="middle">ajouté par Claude</text>
+        <text x="448" y="17" fill="#8A7867" font-size="15" text-anchor="end" class="num">1 l</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- La demande faite à l'assistant -->
+  <g class="bubble">
+    <g transform="translate(804 342)">
+      <rect width="332" height="58" rx="16" fill="#3B2F28"/>
+      <circle cx="28" cy="29" r="12" fill="#E7A98C"/>
+      <text x="28" y="34" fill="#3B2F28" font-size="13" font-weight="800" text-anchor="middle">C</text>
+      <text x="50" y="25" fill="#CDBFAE" font-size="12" font-weight="600">Claude · via MCP</text>
+      <text x="50" y="44" fill="#EFE6DA" font-size="15">Ajoute 1 l de lait à ma liste</text>
+    </g>
+  </g>
+</svg>
