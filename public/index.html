@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#efe6da" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Food — Recettes &amp; Liste de courses</title>
+  <link rel="manifest" href="/manifest.webmanifest?v=5" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=4" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png?v=4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css?v=17" />
+  <script src="/js/prefs.js?v=7"></script>
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"><div class="halo halo-a"></div><div class="halo halo-b"></div></div>
+  <div class="bg-noise" aria-hidden="true"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ── Accueil hors connexion (la connexion se fait sur auth.benross.ch) ──── -->
+  <section id="auth-screen" class="landing hidden">
+    <header class="landing-top">
+      <a class="landing-brand" href="/" aria-label="Food, accueil">
+        <span class="brand-mark brand-mark-sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+        </span>
+        <span class="brand-title">Food</span>
+      </a>
+      <a class="btn btn-ghost landing-signin" href="/api/auth/oidc/login">Se connecter</a>
+    </header>
+
+    <div id="auth-error" class="auth-error landing-error hidden" role="alert"></div>
+
+    <div class="landing-hero">
+      <div class="landing-copy">
+        <p class="eyebrow">Recettes · courses · IA</p>
+        <h1 class="landing-title">Ce que tu cuisines, <em>et ce qu'il faut acheter.</em></h1>
+        <p class="landing-lead">Un carnet pour tes recettes, une liste de courses rangée par rayon qui marche même sans réseau au supermarché, et un assistant IA qui peut la remplir à ta place.</p>
+        <div class="landing-cta">
+          <a id="btn-oidc-register" class="btn btn-primary" href="/api/auth/oidc/login?register=1">Créer un compte</a>
+          <a id="btn-oidc-login" class="btn btn-outline" href="/api/auth/oidc/login">J'ai déjà un compte</a>
+        </div>
+        <p class="landing-note">Un seul compte pour Food et Grade, géré sur <a href="https://auth.benross.ch/account">auth.benross.ch</a> · <a id="forgot-password-link" href="https://auth.benross.ch/forgot">mot de passe oublié</a></p>
+      </div>
+
+      <div class="landing-demo" aria-hidden="true">
+        <div class="glass demo-list">
+          <div class="demo-head">
+            <span class="eyebrow">Courses · samedi</span>
+            <span class="demo-count">2 / 6</span>
+          </div>
+          <div class="demo-aisle">Fruits &amp; légumes</div>
+          <ul>
+            <li class="done"><span class="demo-check"></span>Tomates <small>500 g</small></li>
+            <li class="done"><span class="demo-check"></span>Basilic <small>1 botte</small></li>
+            <li><span class="demo-check"></span>Courgettes <small>2</small></li>
+          </ul>
+          <div class="demo-aisle">Crémerie</div>
+          <ul>
+            <li><span class="demo-check"></span>Mozzarella <small>2 × 125 g</small></li>
+            <li><span class="demo-check"></span>Parmesan <small>100 g</small></li>
+          </ul>
+          <div class="demo-aisle">Épicerie</div>
+          <ul>
+            <li class="new"><span class="demo-check"></span>Lasagnes <small>1 paquet</small><span class="demo-tag">ajouté par l'IA</span></li>
+          </ul>
+        </div>
+        <div class="glass demo-chat">
+          <span class="demo-chat-who">Toi, à ton assistant</span>
+          « Ajoute ce qu'il manque pour les lasagnes de dimanche. »
+        </div>
+      </div>
+    </div>
+
+    <ul class="landing-features">
+      <li class="glass">
+        <h3>Ton carnet de recettes</h3>
+        <p>Ingrédients, quantités, étapes. Garde-les pour toi ou partage-les avec les autres membres.</p>
+      </li>
+      <li class="glass">
+        <h3>Une liste rangée par rayon</h3>
+        <p>Ajoute une recette entière en un geste : chaque ingrédient se range tout seul dans le bon rayon.</p>
+      </li>
+      <li class="glass">
+        <h3>Même sans réseau</h3>
+        <p>Installe l'app sur ton téléphone. Tu coches tes articles hors ligne, tout se synchronise au retour du réseau.</p>
+      </li>
+      <li class="glass">
+        <h3>Pilotable par ton IA</h3>
+        <p>ChatGPT, Claude, Mistral ou les Raccourcis iPhone lisent et modifient ta liste avec une clé personnelle.</p>
+      </li>
+    </ul>
+
+    <footer class="landing-foot">Food · benross.ch</footer>
+  </section>
+
+  <!-- ── Shell principal de l'application ──────────────────────────────────── -->
+  <div id="app-shell" class="app-shell hidden">
+    <header class="glass topbar">
+      <div class="topbar-left">
+        <div class="brand-lockup">
+          <span class="brand-title">Food</span>
+        </div>
+        <span id="sync-badge" class="sync-badge" title="État de synchronisation">
+          <span class="dot"></span>
+          <span id="sync-badge-text">Synchronisé</span>
+        </span>
+      </div>
+
+      <div class="topbar-right">
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <button type="button" class="nav-pill active" data-view="home">
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+          <span>Accueil</span>
+        </button>
+        <button type="button" class="nav-pill" data-view="shopping">
+          <svg class="svg-ico" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span>Liste</span>
+        </button>
+        <button type="button" class="nav-pill" data-view="recipes">
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Recettes</span>
+        </button>
+        <button type="button" class="nav-pill" data-view="community">
+          <svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span>Communauté</span>
+        </button>
+      </nav>
+        <button type="button" id="profile-btn" class="profile-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="profile-menu" aria-label="Profil, assistant IA et réglages">
+          <span id="profile-initials" class="profile-initials">?</span>
+        </button>
+      </div>
+    </header>
+    <div id="profile-menu" class="glass-strong profile-menu hidden" role="menu" aria-label="Menu du profil"></div>
+
+    <main id="main-view" class="main-container"></main>
+
+    <nav class="glass-strong mobile-nav" aria-label="Navigation mobile">
+      <span class="nav-indicator" aria-hidden="true"></span>
+      <button type="button" class="mobile-nav-btn active" data-view="home">
+        <svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+        <span>Accueil</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-view="shopping">
+        <svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        <span>Liste</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-view="recipes">
+        <svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>Recettes</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-view="community">
+        <svg class="svg-ico svg-ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        <span>Explorer</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
+  <datalist id="ingredients-datalist"></datalist>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/idb.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/vendor/gsap.min.js"></script>
+  <script src="/js/vendor/Flip.min.js"></script>
+  <script src="/js/vendor/CustomEase.min.js"></script>
+  <script src="/js/vendor/SplitText.min.js"></script>
+  <script src="/js/catalog.js?v=9"></script>
+  <script src="/js/anim.js?v=9"></script>
+  <script src="/js/app.js?v=20"></script>
+</body>
+</html>

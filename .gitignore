@@ -1,0 +1,13 @@
+node_modules/
+.env
+data/
+*.db
+*.db-shm
+*.db-wal
+.DS_Store
+
+# Journaux
+*.log
+
+# Images de profil GitHub (sans rapport avec l’app)
+avatar-github/
