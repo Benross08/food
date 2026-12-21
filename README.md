@@ -23,6 +23,7 @@
 | **Hors ligne** | Les modifications faites sans réseau sont gardées puis envoyées au retour de la connexion. |
 | **Pilotage par IA** | Serveur MCP (16 outils) et API REST décrite en OpenAPI 3.1. Chaque ajout porte le nom de l'assistant qui l'a fait. |
 | **Clés personnelles** | Une clé par assistant, révocable à tout moment, limitée aux données de son propriétaire. |
+| **Français / anglais** | Bouton FR/EN ; le choix est partagé avec Grade et benross.ch. |
 
 ## Connecter un assistant en deux minutes
 
@@ -51,6 +52,8 @@ npm start                # http://localhost:3010
 ```
 
 Food utilise les comptes de [Grade](https://github.com/Benross08/grade) pour la connexion (voir plus bas).
+
+**Langues** : le code est écrit en français ; `public/js/i18n.js` traduit l'affichage en anglais grâce au dictionnaire `public/js/i18n-en.js`. Un nouveau texte visible = une ligne de plus dans ce dictionnaire (puis incrémenter son `?v=` dans `index.html` et `sw.js`).
 
 ---
 
