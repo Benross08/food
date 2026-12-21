@@ -1,9 +1,11 @@
-const CACHE_NAME = 'food-shell-v24';
+const CACHE_NAME = 'food-shell-v26';
 const APP_SHELL = [
   '/',
   '/index.html',
   '/manifest.webmanifest?v=5',
-  '/css/style.css?v=17',
+  '/css/style.css?v=18',
+  '/js/i18n.js?v=1',
+  '/js/i18n-en.js?v=2',
   '/js/prefs.js?v=7',
   '/js/idb.js',
   '/js/ui.js',
@@ -14,7 +16,7 @@ const APP_SHELL = [
   '/js/vendor/SplitText.min.js',
   '/js/catalog.js?v=9',
   '/js/anim.js?v=9',
-  '/js/app.js?v=20',
+  '/js/app.js?v=21',
   '/icons/icon.svg?v=4',
   '/icons/icon-192.png?v=4',
   '/icons/icon-512.png?v=4',

@@ -2110,3 +2110,13 @@ input[type="date"] { color-scheme: inherit; }
   .landing .landing-features li:nth-child(4) { animation-delay: 0.15s; }
 }
 @keyframes landingIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* ── Bouton de langue FR/EN (js/i18n.js) ── */
+.landing-top-r { display: inline-flex; align-items: center; gap: 0.5rem; }
+.lang-sw {
+  height: 34px; min-width: 40px; padding: 0 0.6rem; flex-shrink: 0;
+  border-radius: 999px; border: 1px solid var(--surface-3); background: transparent;
+  color: var(--text-secondary); font: 600 0.74rem/1 inherit; letter-spacing: 0.06em; cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.lang-sw:hover { background: var(--surface-2); color: var(--text); }
